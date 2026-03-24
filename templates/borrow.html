@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+{% block title %}Borrow Book — LibraryMS{% endblock %}
+{% block page_title %}Borrow Book{% endblock %}
+{% block breadcrumb %}Home / Transactions / Borrow{% endblock %}
+
+{% block content %}
+<div class="form-page">
+
+  <div class="page-header">
+    <div>
+      <h1>Borrow a Book</h1>
+      <p>Assign an available book to a registered member</p>
+    </div>
+    <a href="/" class="btn btn-outline"><i class="fa-solid fa-arrow-left"></i> Back</a>
+  </div>
+
+  {% set available = books | selectattr('available') | list %}
+
+  {% if not available %}
+  <div class="card fade-in">
+    <div class="card-body" style="text-align:center;padding:48px 24px">
+      <i class="fa-solid fa-book-open" style="font-size:48px;color:var(--text-l);opacity:.4"></i>
+      <p style="color:var(--text-m);margin-top:14px;font-size:15px;font-weight:600">No books available to borrow</p>
+      <p style="color:var(--text-l);font-size:13px;margin-top:4px">All books are currently checked out or none have been added yet.</p>
+      <a href="/add_book" class="btn btn-primary" style="margin-top:20px"><i class="fa-solid fa-plus"></i> Add a Book</a>
+    </div>
+  </div>
+  {% elif not members %}
+  <div class="card fade-in">
+    <div class="card-body" style="text-align:center;padding:48px 24px">
+      <i class="fa-solid fa-users" style="font-size:48px;color:var(--text-l);opacity:.4"></i>
+      <p style="color:var(--text-m);margin-top:14px;font-size:15px;font-weight:600">No members registered</p>
+      <p style="color:var(--text-l);font-size:13px;margin-top:4px">Please add at least one member before borrowing.</p>
+      <a href="/add_member" class="btn btn-primary" style="margin-top:20px"><i class="fa-solid fa-user-plus"></i> Add Member</a>
+    </div>
+  </div>
+  {% else %}
+
+  <div class="form-card fade-in">
+    <div class="form-card-top">
+      <div class="form-icon"><i class="fa-solid fa-hand-holding-hand"></i></div>
+      <h2>Issue a Book</h2>
+      <p>Select a book and a member to complete the transaction</p>
+    </div>
+    <div class="form-card-body">
+      <form method="POST" id="borrowForm">
+        <div class="form-grid">
+
+          <!-- Book Selection -->
+          <div class="field full">
+            <label>Select Book <span>*</span></label>
+            <div class="select-wrap">
+              <select class="select" name="book_id" id="bookSelect" required onchange="showBookPreview()">
+                <option value="">— Choose an available book —</option>
+                {% for book in books %}
+                {% if book.available %}
+                <option value="{{ book.id }}"
+                  data-title="{{ book.title }}"
+                  data-author="{{ book.author }}"
+                  data-genre="{{ book.genre }}"
+                  data-id="{{ book.id }}">
+                  {{ book.title }} — {{ book.author }}
+                </option>
+                {% endif %}
+                {% endfor %}
+              </select>
+            </div>
+            <!-- Book Preview -->
+            <div class="preview-box" id="bookPreview">
+              <div class="preview-item">
+                <span>Book ID</span>
+                <span id="prevBookId">—</span>
+              </div>
+              <div class="preview-item">
+                <span>Title</span>
+                <span id="prevBookTitle">—</span>
+              </div>
+              <div class="preview-item">
+                <span>Author</span>
+                <span id="prevBookAuthor">—</span>
+              </div>
+              <div class="preview-item">
+                <span>Genre</span>
+                <span id="prevBookGenre">—</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Member Selection -->
+          <div class="field full">
+            <label>Select Member <span>*</span></label>
+            <div class="select-wrap">
+              <select class="select" name="member_id" id="memberSelect" required onchange="showMemberPreview()">
+                <option value="">— Choose a member —</option>
+                {% for member in members %}
+                <option value="{{ member.id }}"
+                  data-name="{{ member.name }}"
+                  data-contact="{{ member.contact }}"
+                  data-borrowed="{{ member.borrowed | length }}">
+                  {{ member.name }} (ID: {{ member.id }})
+                </option>
+                {% endfor %}
+              </select>
+            </div>
+            <!-- Member Preview -->
+            <div class="preview-box" id="memberPreview">
+              <div class="preview-item">
+                <span>Name</span>
+                <span id="prevMemberName">—</span>
+              </div>
+              <div class="preview-item">
+                <span>Contact</span>
+                <span id="prevMemberContact">—</span>
+              </div>
+              <div class="preview-item">
+                <span>Books Currently Borrowed</span>
+                <span id="prevMemberBorrowed">—</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <div class="form-actions" style="margin-top:24px">
+          <button type="submit" class="btn btn-primary">
+            <i class="fa-solid fa-hand-holding-hand"></i> Issue Book
+          </button>
+          <a href="/" class="btn btn-outline">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  {% endif %}
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function showBookPreview() {
+  const sel = document.getElementById('bookSelect');
+  const opt = sel.options[sel.selectedIndex];
+  const box = document.getElementById('bookPreview');
+  if (!sel.value) { box.classList.remove('visible'); return; }
+  document.getElementById('prevBookId').textContent    = opt.dataset.id;
+  document.getElementById('prevBookTitle').textContent  = opt.dataset.title;
+  document.getElementById('prevBookAuthor').textContent = opt.dataset.author;
+  document.getElementById('prevBookGenre').textContent  = opt.dataset.genre;
+  box.classList.add('visible');
+}
+function showMemberPreview() {
+  const sel = document.getElementById('memberSelect');
+  const opt = sel.options[sel.selectedIndex];
+  const box = document.getElementById('memberPreview');
+  if (!sel.value) { box.classList.remove('visible'); return; }
+  document.getElementById('prevMemberName').textContent     = opt.dataset.name;
+  document.getElementById('prevMemberContact').textContent  = opt.dataset.contact;
+  document.getElementById('prevMemberBorrowed').textContent = opt.dataset.borrowed + ' book(s)';
+  box.classList.add('visible');
+}
+</script>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Add Member — LibraryMS{% endblock %}
+{% block page_title %}Add Member{% endblock %}
+{% block breadcrumb %}Home / Members / Add Member{% endblock %}
+
+{% block content %}
+<div class="form-page">
+
+  <div class="page-header">
+    <div>
+      <h1>Add New Member</h1>
+      <p>Register a new member to the library system</p>
+    </div>
+    <a href="/" class="btn btn-outline"><i class="fa-solid fa-arrow-left"></i> Back</a>
+  </div>
+
+  <div class="form-card fade-in">
+    <div class="form-card-top">
+      <div class="form-icon"><i class="fa-solid fa-user-plus"></i></div>
+      <h2>Member Information</h2>
+      <p>Enter the details of the new library member</p>
+    </div>
+    <div class="form-card-body">
+      <form method="POST">
+        <div class="form-grid">
+          <div class="field">
+            <label>Member ID <span>*</span></label>
+            <input class="input" type="text" name="id" placeholder="e.g. M001" required>
+          </div>
+          <div class="field">
+            <label>Age <span>*</span></label>
+            <input class="input" type="number" name="age" placeholder="Age in years" min="1" max="120" required>
+          </div>
+          <div class="field full">
+            <label>Full Name <span>*</span></label>
+            <input class="input" type="text" name="name" placeholder="Enter member's full name" required>
+          </div>
+          <div class="field full">
+            <label>Contact Number <span>*</span></label>
+            <input class="input" type="text" name="contact" placeholder="Phone number or email" required>
+          </div>
+        </div>
+        <div class="form-actions" style="margin-top:24px">
+          <button type="submit" class="btn btn-primary">
+            <i class="fa-solid fa-user-check"></i> Register Member
+          </button>
+          <a href="/" class="btn btn-outline">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — LibraryMS{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block breadcrumb %}Home / Dashboard{% endblock %}
+
+{% block content %}
+
+{% set total_books     = books | length %}
+{% set available_books = books | selectattr('available') | list | length %}
+{% set total_members   = members | length %}
+{% set borrowed_count  = total_books - available_books %}
+
+<!-- Stat Cards -->
+<div class="stats-grid stagger">
+  <div class="stat-card">
+    <div class="stat-icon blue"><i class="fa-solid fa-book"></i></div>
+    <div>
+      <div class="stat-num">{{ total_books }}</div>
+      <div class="stat-label">Total Books</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div>
+    <div>
+      <div class="stat-num">{{ available_books }}</div>
+      <div class="stat-label">Available</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon purple"><i class="fa-solid fa-users"></i></div>
+    <div>
+      <div class="stat-num">{{ total_members }}</div>
+      <div class="stat-label">Members</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon amber"><i class="fa-solid fa-hand-holding-hand"></i></div>
+    <div>
+      <div class="stat-num">{{ borrowed_count }}</div>
+      <div class="stat-label">Borrowed</div>
+    </div>
+  </div>
+</div>
+
+<!-- Tables Grid -->
+<div class="grid-2" style="gap:22px">
+
+  <!-- Books -->
+  <div class="card fade-in">
+    <div class="card-header">
+      <div class="card-header-left">
+        <div class="card-icon blue"><i class="fa-solid fa-book"></i></div>
+        <div>
+          <div class="card-title">Book Catalog</div>
+          <div class="card-subtitle">{{ total_books }} total books</div>
+        </div>
+      </div>
+      <a href="/add_book" class="btn btn-primary btn-sm">
+        <i class="fa-solid fa-plus"></i> Add
+      </a>
+    </div>
+    <div class="table-wrap">
+      {% if books %}
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Genre</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for book in books %}
+          <tr>
+            <td>{{ book.title }}</td>
+            <td>{{ book.author }}</td>
+            <td>
+              <span class="badge badge-purple">
+                <i class="fa-solid fa-circle"></i>{{ book.genre }}
+              </span>
+            </td>
+            <td>
+              {% if book.available %}
+              <span class="badge badge-green"><i class="fa-solid fa-circle"></i>Available</span>
+              {% else %}
+              <span class="badge badge-red"><i class="fa-solid fa-circle"></i>Borrowed</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <div class="empty-state">
+        <i class="fa-solid fa-book-open"></i>
+        <p>No books added yet.<br><a href="/add_book" style="color:var(--primary)">Add your first book →</a></p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Members -->
+  <div class="card fade-in">
+    <div class="card-header">
+      <div class="card-header-left">
+        <div class="card-icon purple"><i class="fa-solid fa-users"></i></div>
+        <div>
+          <div class="card-title">Members</div>
+          <div class="card-subtitle">{{ total_members }} registered</div>
+        </div>
+      </div>
+      <a href="/add_member" class="btn btn-primary btn-sm">
+        <i class="fa-solid fa-plus"></i> Add
+      </a>
+    </div>
+    <div class="table-wrap">
+      {% if members %}
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Contact</th>
+            <th>Borrowed</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for member in members %}
+          <tr>
+            <td>{{ member.name }}</td>
+            <td>{{ member.age }}</td>
+            <td>{{ member.contact }}</td>
+            <td>
+              {% if member.borrowed %}
+              <span class="badge badge-amber">
+                <i class="fa-solid fa-circle"></i>{{ member.borrowed | length }} book{% if member.borrowed | length != 1 %}s{% endif %}
+              </span>
+              {% else %}
+              <span class="badge badge-green"><i class="fa-solid fa-circle"></i>None</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <div class="empty-state">
+        <i class="fa-solid fa-users"></i>
+        <p>No members yet.<br><a href="/add_member" style="color:var(--primary)">Add your first member →</a></p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

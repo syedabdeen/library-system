@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Add Book — LibraryMS{% endblock %}
+{% block page_title %}Add Book{% endblock %}
+{% block breadcrumb %}Home / Catalog / Add Book{% endblock %}
+
+{% block content %}
+<div class="form-page">
+
+  <div class="page-header">
+    <div>
+      <h1>Add New Book</h1>
+      <p>Register a new book into the library catalog</p>
+    </div>
+    <a href="/" class="btn btn-outline"><i class="fa-solid fa-arrow-left"></i> Back</a>
+  </div>
+
+  <div class="form-card fade-in">
+    <div class="form-card-top">
+      <div class="form-icon"><i class="fa-solid fa-book-medical"></i></div>
+      <h2>Book Information</h2>
+      <p>Fill in the details below to add the book to your catalog</p>
+    </div>
+    <div class="form-card-body">
+      <form method="POST">
+        <div class="form-grid">
+          <div class="field">
+            <label>Book ID <span>*</span></label>
+            <input class="input" type="text" name="id" placeholder="e.g. BK001" required>
+          </div>
+          <div class="field">
+            <label>Genre <span>*</span></label>
+            <div class="select-wrap">
+              <select class="select" name="genre" required>
+                <option value="">Select genre…</option>
+                <option value="Fiction">Fiction</option>
+                <option value="Non-Fiction">Non-Fiction</option>
+                <option value="Science">Science</option>
+                <option value="Technology">Technology</option>
+                <option value="History">History</option>
+                <option value="Biography">Biography</option>
+                <option value="Philosophy">Philosophy</option>
+                <option value="Self-Help">Self-Help</option>
+                <option value="Mystery">Mystery</option>
+                <option value="Fantasy">Fantasy</option>
+                <option value="Romance">Romance</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="field full">
+            <label>Book Title <span>*</span></label>
+            <input class="input" type="text" name="title" placeholder="Enter full book title" required>
+          </div>
+          <div class="field full">
+            <label>Author <span>*</span></label>
+            <input class="input" type="text" name="author" placeholder="Author's full name" required>
+          </div>
+        </div>
+        <div class="form-actions" style="margin-top:24px">
+          <button type="submit" class="btn btn-primary">
+            <i class="fa-solid fa-circle-plus"></i> Add Book to Catalog
+          </button>
+          <a href="/" class="btn btn-outline">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

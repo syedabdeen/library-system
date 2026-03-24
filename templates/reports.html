@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block title %}Reports — LibraryMS{% endblock %}
+{% block page_title %}Reports{% endblock %}
+{% block breadcrumb %}Home / Reports{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+  <div>
+    <h1>Library Reports</h1>
+    <p>Overview of library activity and statistics</p>
+  </div>
+  <a href="/" class="btn btn-outline"><i class="fa-solid fa-arrow-left"></i> Dashboard</a>
+</div>
+
+<!-- Top stat row -->
+<div class="report-grid stagger">
+  <div class="report-stat">
+    <div class="big-num blue-num">{{ available_books | length }}</div>
+    <p><i class="fa-solid fa-circle-check" style="color:var(--info);margin-right:5px"></i>Books Available</p>
+  </div>
+  <div class="report-stat">
+    <div class="big-num green-num">{{ borrowed_members | length }}</div>
+    <p><i class="fa-solid fa-users" style="color:var(--success);margin-right:5px"></i>Active Borrowers</p>
+  </div>
+  <div class="report-stat">
+    <div class="big-num purple-num">{{ popular_genre }}</div>
+    <p><i class="fa-solid fa-star" style="color:var(--primary);margin-right:5px"></i>Most Popular Genre</p>
+  </div>
+</div>
+
+<!-- Two column detail -->
+<div class="grid-2" style="gap:22px">
+
+  <!-- Available Books -->
+  <div class="card fade-in">
+    <div class="card-header">
+      <div class="card-header-left">
+        <div class="card-icon blue"><i class="fa-solid fa-book-open"></i></div>
+        <div>
+          <div class="card-title">Available Books</div>
+          <div class="card-subtitle">{{ available_books | length }} on the shelf</div>
+        </div>
+      </div>
+    </div>
+    <div class="table-wrap">
+      {% if available_books %}
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Genre</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for book in available_books %}
+          <tr>
+            <td>{{ book.title }}</td>
+            <td>{{ book.author }}</td>
+            <td><span class="badge badge-purple"><i class="fa-solid fa-circle"></i>{{ book.genre }}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <div class="empty-state">
+        <i class="fa-solid fa-book-open"></i>
+        <p>No books currently available.</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Members with Borrowed Books -->
+  <div class="card fade-in">
+    <div class="card-header">
+      <div class="card-header-left">
+        <div class="card-icon amber"><i class="fa-solid fa-users"></i></div>
+        <div>
+          <div class="card-title">Active Borrowers</div>
+          <div class="card-subtitle">{{ borrowed_members | length }} members with books</div>
+        </div>
+      </div>
+    </div>
+    <div class="table-wrap">
+      {% if borrowed_members %}
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Contact</th>
+            <th>Books Borrowed</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for member in borrowed_members %}
+          <tr>
+            <td>{{ member.name }}</td>
+            <td>{{ member.contact }}</td>
+            <td>
+              {% for b in member.borrowed %}
+              <span class="badge badge-amber" style="margin:1px"><i class="fa-solid fa-circle"></i>{{ b }}</span>
+              {% endfor %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <div class="empty-state">
+        <i class="fa-solid fa-users"></i>
+        <p>No active borrowers right now.</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

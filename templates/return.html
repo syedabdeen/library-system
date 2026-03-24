@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Return Book — LibraryMS{% endblock %}
+{% block page_title %}Return Book{% endblock %}
+{% block breadcrumb %}Home / Transactions / Return{% endblock %}
+
+{% block content %}
+<div class="form-page" style="max-width:800px">
+
+  <div class="page-header">
+    <div>
+      <h1>Return a Book</h1>
+      <p>Select the book being returned to the library</p>
+    </div>
+    <a href="/" class="btn btn-outline"><i class="fa-solid fa-arrow-left"></i> Back</a>
+  </div>
+
+  {% set borrowed_books = books | rejectattr('available') | list %}
+
+  {% if not borrowed_books %}
+  <div class="card fade-in">
+    <div class="card-body" style="text-align:center;padding:48px 24px">
+      <i class="fa-solid fa-rotate-left" style="font-size:48px;color:var(--text-l);opacity:.4"></i>
+      <p style="color:var(--text-m);margin-top:14px;font-size:15px;font-weight:600">No books to return</p>
+      <p style="color:var(--text-l);font-size:13px;margin-top:4px">All books are currently available. Nothing to return.</p>
+      <a href="/borrow" class="btn btn-primary" style="margin-top:20px"><i class="fa-solid fa-hand-holding-hand"></i> Borrow a Book</a>
+    </div>
+  </div>
+  {% else %}
+
+  <div class="card fade-in">
+    <div class="card-header">
+      <div class="card-header-left">
+        <div class="card-icon amber"><i class="fa-solid fa-book"></i></div>
+        <div>
+          <div class="card-title">Currently Borrowed Books</div>
+          <div class="card-subtitle">Click a book to select it for return</div>
+        </div>
+      </div>
+      <span class="badge badge-amber">{{ borrowed_books | length }} checked out</span>
+    </div>
+    <div class="card-body">
+      <form method="POST" id="returnForm">
+        <input type="hidden" name="book_id" id="selectedBookId">
+
+        <div class="book-cards-grid" id="bookCardsGrid">
+          {% for book in borrowed_books %}
+          <div class="book-card-sel" id="card_{{ book.id }}" onclick="selectBook('{{ book.id }}')">
+            <input type="radio" name="_book_visual" value="{{ book.id }}">
+            <div class="book-card-check" id="check_{{ book.id }}"></div>
+            <div class="book-card-cover"><i class="fa-solid fa-book"></i></div>
+            <div class="book-card-title">{{ book.title }}</div>
+            <div class="book-card-author">{{ book.author }}</div>
+            <div style="margin-top:8px">
+              <span class="badge badge-red" style="font-size:10.5px">
+                <i class="fa-solid fa-circle"></i> Borrowed
+              </span>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+
+        <div class="form-actions" style="border-top:1px solid var(--border);padding-top:20px">
+          <button type="submit" class="btn btn-primary" id="returnBtn" disabled>
+            <i class="fa-solid fa-rotate-left"></i> Return Selected Book
+          </button>
+          <a href="/" class="btn btn-outline">Cancel</a>
+          <span id="selectedLabel" style="font-size:13px;color:var(--text-l);margin-left:auto"></span>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  {% endif %}
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let currentSelected = null;
+function selectBook(id) {
+  if (currentSelected) {
+    document.getElementById('card_' + currentSelected).classList.remove('selected');
+  }
+  currentSelected = id;
+  document.getElementById('card_' + id).classList.add('selected');
+  document.getElementById('selectedBookId').value = id;
+  document.getElementById('returnBtn').disabled = false;
+  const title = document.getElementById('card_' + id).querySelector('.book-card-title').textContent;
+  document.getElementById('selectedLabel').textContent = '✓ "' + title + '" selected';
+}
+</script>
+{% endblock %}
